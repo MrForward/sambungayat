@@ -26,7 +26,7 @@ const { meaningLang, names } = surahMeanings(lang);
         <li class="border-b border-line">
           <a
             href={localePath(lang, `/surah/${s.slug}`)}
-            class="group flex min-h-16 items-center gap-3 py-2 no-underline"
+            class="group hit flex min-h-16 items-center gap-3 py-2 no-underline"
           >
             <span class="num w-8 shrink-0 text-muted">{s.n}</span>
             <span class="min-w-0 flex-1">
@@ -42,6 +42,7 @@ const { meaningLang, names } = surahMeanings(lang);
             <span lang="ar" dir="rtl" class="font-arabic shrink-0 text-2xl">
               {s.nameAr}
             </span>
+            <span aria-hidden="true" class="shrink-0 text-accent rtl:-scale-x-100">&rsaquo;</span>
           </a>
         </li>
       ))}

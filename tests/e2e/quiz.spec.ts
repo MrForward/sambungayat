@@ -52,7 +52,7 @@ for (const lang of ["ar", "ur"]) {
   });
 }
 
-test("Lanjut moves focus to the new question heading", async ({ page }) => {
+test("Next question moves focus to the new question heading", async ({ page }) => {
   await page.goto("/kuis?mode=tebak-surah&scope=juz:30&n=5&d=mudah&seed=fokus");
   await answerAll(page, 1);
   const heading = page.getByRole("region", { name: "Soal" }).getByRole("heading", { level: 2 });

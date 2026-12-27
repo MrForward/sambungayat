@@ -2,6 +2,7 @@
 import translations from "../../data/translations.json";
 import { DEFAULT_LANG, getDict, localePath, t, type Lang } from "../lib/i18n";
 import { link, rich } from "../lib/i18n/rich";
+import SupportLinks from "../components/ui/SupportLinks.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../config/site";
 import { qeSource } from "../lib/qeSources";
@@ -74,8 +75,7 @@ const contactHtml = rich(a("contact.p"), { contact: link(localePath(lang, "/kont
           <p>{a("support.p")}</p>
           <p>{a("support.goal")}</p>
           <p class="flex flex-wrap gap-3">
-            {SITE.trakteerUrl && <a class="btn" href={SITE.trakteerUrl} rel="noopener">Trakteer</a>}
-            {SITE.donateUrl && <a class="btn btn-quiet" href={SITE.donateUrl} rel="noopener">GitHub Sponsors</a>}
+            <SupportLinks />
           </p>
         </section>
       )
