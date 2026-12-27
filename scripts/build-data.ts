@@ -131,9 +131,10 @@ for (const s of surahs) await emit(`surah/${String(s.n).padStart(3, "0")}.json`,
 // Extra translation languages: one array of ayah texts per surah, under tr/<lang>/ (additive; surah files stay as is).
 const trConfig = JSON.parse(await readFile("data/translations.json", "utf8")) as Record<
   string,
-  { edition: string }
+  { edition?: string }
 >;
 for (const [lang, { edition }] of Object.entries(trConfig)) {
+  if (!edition) continue; // QuranEnc entries are built separately
   const raw = (await read(`tr.${edition}.json`)).data.surahs;
   if (raw.length !== 114) throw new Error(`${edition}: expected 114 surahs`);
   await mkdir(`${OUT}/tr/${lang}`, { recursive: true });
