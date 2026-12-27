@@ -1,4 +1,4 @@
-import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { QE_API, QE_LIST, getJson, parseSura, pickVersion } from "./lib/quranenc";
 
 // Fetches translations marked `provider: "quranenc"` in data/translations.json into git-ignored data/raw/qe.<key>.json.
@@ -7,7 +7,12 @@ import { QE_API, QE_LIST, getJson, parseSura, pickVersion } from "./lib/quranenc
 const cfg = JSON.parse(await readFile("data/translations.json", "utf8")) as Record<string, { provider?: string; key?: string }>;
 const keys = [...new Set(Object.values(cfg).filter((e) => e.provider === "quranenc").map((e) => e.key as string))];
 const missingOnly = process.argv.includes("--missing-only");
-const exists = (f: string) => access(f).then(() => true, () => false);
+// A truncated file (killed mid-write) counts as missing, so --missing-only refetches it.
+const valid = (f: string) =>
+  readFile(f, "utf8").then(
+    (s) => Array.isArray((JSON.parse(s) as { suras?: unknown }).suras),
+    () => false,
+  );
 
 if (keys.length) {
   const meta = JSON.parse(await readFile("data/raw/meta.json", "utf8")) as { data: { surahs: { references: { numberOfAyahs: number }[] } } };
@@ -15,7 +20,7 @@ if (keys.length) {
   await mkdir("data/raw", { recursive: true });
   for (const key of keys) {
     const out = `data/raw/qe.${key}.json`;
-    if (missingOnly && (await exists(out))) continue;
+    if (missingOnly && (await valid(out))) continue;
     const before = pickVersion(await getJson(QE_LIST), key);
     const suras: string[][] = [];
     for (let n = 1; n <= 114; n++) {
@@ -24,7 +29,8 @@ if (keys.length) {
     }
     const after = pickVersion(await getJson(QE_LIST), key);
     if (after.version !== before.version) throw new Error(`${key}: version changed during fetch (${before.version} -> ${after.version}), rerun`);
-    await writeFile(out, JSON.stringify({ key, version: after.version, title: after.title, fetchedAt: new Date().toISOString(), suras }));
+    await writeFile(`${out}.tmp`, JSON.stringify({ key, version: after.version, title: after.title, fetchedAt: new Date().toISOString(), suras }));
+    await rename(`${out}.tmp`, out); // atomic: never leave a half-written file behind
     console.log(`saved ${out} (version ${after.version})`);
   }
 }

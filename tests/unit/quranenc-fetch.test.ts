@@ -14,6 +14,8 @@ describe("quranenc helpers", () => {
     expect(pickVersion(list, "a")).toEqual({ version: "1.0.2", title: "A title" });
     expect(() => pickVersion(list, "b")).toThrow();
     expect(() => pickVersion({}, "a")).toThrow();
+    expect(() => pickVersion({ translations: [{ key: "a", version: "../x", title: "T" }] }, "a")).toThrow(/version/);
+    expect(() => pickVersion(list, "../a")).toThrow(/bad/);
   });
 
   it("parses a sura verbatim and rejects bad data", () => {

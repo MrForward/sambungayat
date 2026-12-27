@@ -99,7 +99,7 @@ export default defineConfig({
               url.pathname.startsWith("/data/v1/tr/") ||
               url.pathname.startsWith("/data/v1/q/"),
             handler: "CacheFirst",
-            options: { cacheName: "surah-data", expiration: { maxEntries: 120 } },
+            options: { cacheName: "surah-data", expiration: { maxEntries: 400 } },
           },
           {
             // Only serves audio the user saved via AudioDownload (Range-capable); live fetches are not cached.

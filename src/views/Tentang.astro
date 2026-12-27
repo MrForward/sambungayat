@@ -22,7 +22,7 @@ const edition = (lang === DEFAULT_LANG ? undefined : translations[lang]) as
   | undefined;
 const qe = lang === DEFAULT_LANG ? undefined : qeSource(lang);
 const translationHtml = qe
-  ? rich(a("attr.quranenc").replace("{title}", qe.title).replace("{version}", qe.version), {
+  ? rich(t(dict, "about.attr.quranenc", { title: qe.title, version: qe.version, quranenc: "{quranenc}" }), {
       quranenc: link(qe.url, "QuranEnc.com"),
     })
   : rich(a("attr.translation"), {

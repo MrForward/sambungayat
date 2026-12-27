@@ -38,7 +38,10 @@ export function pickVersion(list: unknown, key: string): { version: string; titl
   const items = (list as { translations?: QeListItem[] } | null)?.translations;
   if (!Array.isArray(items)) throw new Error("unexpected /translations/list shape");
   const it = items.find((x) => x.key === key);
+  if (!/^[a-z0-9_]+$/.test(key)) throw new Error(`bad QuranEnc key: ${key}`);
   if (!it || !it.version || !it.title) throw new Error(`QuranEnc key not found or incomplete: ${key}`);
+  // The version becomes a directory name and a URL segment: accept dotted digits only.
+  if (!/^\d+(\.\d+)*$/.test(String(it.version))) throw new Error(`${key}: unexpected version ${String(it.version)}`);
   return { version: String(it.version), title: String(it.title) };
 }
 

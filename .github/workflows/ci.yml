@@ -20,7 +20,7 @@ jobs:
             data/raw/tr.*.json
             data/raw/qe.*.json
             data/raw/id.indonesian.json
-          key: raw-translations-${{ hashFiles('data/translations.json', 'data/QURANENC_EPOCH', 'scripts/fetch-quran.ts', 'scripts/fetch-quranenc.ts') }}
+          key: raw-translations-${{ hashFiles('data/translations.json', 'data/QURANENC_EPOCH', 'scripts/fetch-quran.ts', 'scripts/fetch-quranenc.ts', 'scripts/lib/quranenc.ts') }}
       - run: npm run data:fetch -- --missing-only
       - run: npm run data:build
       - run: npm run data:verify
@@ -53,7 +53,7 @@ jobs:
             data/raw/tr.*.json
             data/raw/qe.*.json
             data/raw/id.indonesian.json
-          key: raw-translations-${{ hashFiles('data/translations.json', 'data/QURANENC_EPOCH', 'scripts/fetch-quran.ts', 'scripts/fetch-quranenc.ts') }}
+          key: raw-translations-${{ hashFiles('data/translations.json', 'data/QURANENC_EPOCH', 'scripts/fetch-quran.ts', 'scripts/fetch-quranenc.ts', 'scripts/lib/quranenc.ts') }}
       - run: npm run data:fetch -- --missing-only
       - run: npm run ios:sync
       - run: sh scripts/ios.sh sim
