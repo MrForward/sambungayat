@@ -27,5 +27,6 @@
   "support.p": "Sambung Ayat ist kostenlos, ohne Werbung und ohne Konto. Wenn es dir hilft, deckt eine freiwillige Spende die Kosten für Domain und Hosting. Alle Funktionen bleiben für alle kostenlos.",
   "support.link": "Freiwillig spenden",
   "support.goal": "Aktuelles Ziel: die Gebühr für das Apple-Entwicklerkonto (99 US-Dollar pro Jahr), damit Sambung Ayat auf das iPhone kommt. Trakteer unterstützt in Indonesien QRIS und E-Wallets.",
-  "support.app": "Sambung Ayat ist kostenlos und werbefrei. Wenn es dir hilft, findest du Infos zur freiwilligen Unterstützung auf der Seite Über uns unserer Website."
+  "support.app": "Sambung Ayat ist kostenlos und werbefrei. Wenn es dir hilft, findest du Infos zur freiwilligen Unterstützung auf der Seite Über uns unserer Website.",
+  "attr.quranenc": "Übersetzung: {title}, Version {version}, von {quranenc} (IslamHouse). Der Text ist unverändert."
 }

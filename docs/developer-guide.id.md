@@ -60,6 +60,8 @@ Rute bahasa Indonesia tidak memakai awalan. Bahasa lain memakai `/<code>/`, misa
 
 [`fetch-quran.ts`](../scripts/fetch-quran.ts) mengunduh edisi dari AlQuran.cloud. Teks Arab bersumber dari Tanzil Uthmani. [`build-data.ts`](../scripts/build-data.ts) menghasilkan direktori `public/data/v1/`, yang diabaikan Git dan disalin ke hasil build.
 
+**Edisi QuranEnc (IslamHouse)** (`provider: "quranenc"` di `data/translations.json`, saat ini ms dan ru): [`fetch-quranenc.ts`](../scripts/fetch-quranenc.ts) (juga dijalankan `data:fetch`) menulis `data/raw/qe.<key>.json` (diabaikan Git) berisi versi yang dilayani API; build menghasilkan `public/data/v1/q/<key>/<version>/` dan tiap halaman membawa path serta baris kredit di `<html>` (`data-tr-base`, `data-tr-credit`). Rutinitas rilis: `npm run data:check-versions`, naikkan `data/QURANENC_EPOCH`, `npm run data:fetch-quranenc -- --refresh`, build ulang, tinjau perubahan teks. Syaratnya (teks tidak diubah, kredit dengan versi, tanpa teks penuh di repo publik) ada di [`data-licenses.md`](data-licenses.md).
+
 | Keluaran                          | Isi                                                                                                                                             |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.json`, `juz.json`          | Metadata surah (termasuk slug yang tetap) dan batas juz.                                                                                        |

@@ -18,6 +18,8 @@
     "test": "npm run data:build && npm run data:verify && vitest run",
     "test:e2e": "playwright test",
     "data:fetch": "tsx scripts/fetch-quran.ts",
+    "data:fetch-quranenc": "tsx scripts/fetch-quranenc.ts",
+    "data:check-versions": "tsx scripts/check-quranenc-versions.ts",
     "data:build": "tsx scripts/build-data.ts",
     "data:verify": "tsx scripts/verify-data.ts",
     "data:verify-audio": "tsx scripts/verify-audio.ts",

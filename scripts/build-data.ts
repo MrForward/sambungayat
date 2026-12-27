@@ -131,9 +131,10 @@ for (const s of surahs) await emit(`surah/${String(s.n).padStart(3, "0")}.json`,
 // Extra translation languages: one array of ayah texts per surah, under tr/<lang>/ (additive; surah files stay as is).
 const trConfig = JSON.parse(await readFile("data/translations.json", "utf8")) as Record<
   string,
-  { edition: string }
+  { edition?: string; provider?: string; key?: string; name?: string }
 >;
 for (const [lang, { edition }] of Object.entries(trConfig)) {
+  if (!edition) continue; // QuranEnc entries are built separately
   const raw = (await read(`tr.${edition}.json`)).data.surahs;
   if (raw.length !== 114) throw new Error(`${edition}: expected 114 surahs`);
   await mkdir(`${OUT}/tr/${lang}`, { recursive: true });
@@ -145,6 +146,36 @@ for (const [lang, { edition }] of Object.entries(trConfig)) {
     await emit(`tr/${lang}/${String(s.n).padStart(3, "0")}.json`, texts);
   }
 }
+// QuranEnc editions (IslamHouse): verbatim texts under q/<key>/<version>/ (immutable per version, not in the manifest),
+// plus data/raw/qe.sources.json (git-ignored, build-time only): which version each page language ships. Pages put the
+// path and credit into <html> attributes, so no runtime lookup and no stale version.
+const qeSources: Record<string, { key: string; version: string; title: string; source: string; url: string }> = {};
+for (const [lang, cfg] of Object.entries(trConfig)) {
+  if (cfg.provider !== "quranenc") continue;
+  const key = cfg.key as string;
+  const qe = JSON.parse(await readFile(`data/raw/qe.${key}.json`, "utf8")) as {
+    version: string;
+    title: string;
+    suras: string[][];
+  };
+  if (qe.suras.length !== 114) throw new Error(`${key}: expected 114 surahs`);
+  const dir = `${OUT}/q/${key}/${qe.version}`;
+  await mkdir(dir, { recursive: true });
+  for (const s of surahs) {
+    const texts = qe.suras[s.n - 1]!;
+    if (texts.length !== s.ayahs.length) throw new Error(`${key}: ayah count mismatch in ${s.n}`);
+    if (texts.some((x) => !x.trim())) throw new Error(`${key}: empty text in surah ${s.n}`);
+    await writeFile(`${dir}/${String(s.n).padStart(3, "0")}.json`, JSON.stringify(texts));
+  }
+  qeSources[lang] = {
+    key,
+    version: qe.version,
+    title: qe.title,
+    source: "QuranEnc.com",
+    url: `https://quranenc.com/en/browse/${key}`,
+  };
+}
+await writeFile("data/raw/qe.sources.json", JSON.stringify(qeSources));
 await writeFile(
   `${OUT}/manifest.json`,
   JSON.stringify({ version: DATA_VERSION, builtAt: new Date().toISOString(), files: hashes }),

@@ -30,5 +30,6 @@
   "backup.imported": "Progres dipulihkan. Ekspor lagi sebelum menutup jika penyimpanan tidak tersedia. Pengaturan tidak termasuk dalam cadangan.",
   "backup.error": "Cadangan tidak dapat dibaca atau disimpan. Pilih cadangan JSON Sambung Ayat yang valid.",
   "footer.suggest": "Usulan fitur",
-  "footer.support": "Dukung"
+  "footer.support": "Dukung",
+  "credit.qe": "{title} - versi {version}. Sumber: QuranEnc.com"
 }

@@ -30,5 +30,6 @@
   "backup.imported": "İlerleme geri yüklendi. Depolama yoksa kapatmadan önce tekrar dışa aktarın. Ayarlar yedeğe dahil değildir.",
   "backup.error": "Yedek okunamadı veya kaydedilemedi. Geçerli bir Sambung Ayat JSON yedeği seçin.",
   "footer.suggest": "Özellik öner",
-  "footer.support": "Destek ol"
+  "footer.support": "Destek ol",
+  "credit.qe": "{title} - sürüm {version}. Kaynak: QuranEnc.com"
 }

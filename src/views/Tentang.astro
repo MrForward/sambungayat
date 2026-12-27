@@ -4,6 +4,7 @@ import { DEFAULT_LANG, getDict, localePath, t, type Lang } from "../lib/i18n";
 import { link, rich } from "../lib/i18n/rich";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../config/site";
+import { qeSource } from "../lib/qeSources";
 interface Props {
   lang?: Lang;
 }
@@ -19,9 +20,14 @@ const tanzilHtml = rich(a("attr.text"), { tanzil: link("https://tanzil.net", "Ta
 const edition = (lang === DEFAULT_LANG ? undefined : translations[lang]) as
   | { edition: string; name: string }
   | undefined;
-const translationHtml = rich(a("attr.translation"), {
-  code: edition ? `<code>${edition.edition}</code> (${edition.name})` : "<code>id.indonesian</code>",
-});
+const qe = lang === DEFAULT_LANG ? undefined : qeSource(lang);
+const translationHtml = qe
+  ? rich(t(dict, "about.attr.quranenc", { title: qe.title, version: qe.version, quranenc: "{quranenc}" }), {
+      quranenc: link(qe.url, "QuranEnc.com"),
+    })
+  : rich(a("attr.translation"), {
+      code: edition ? `<code>${edition.edition}</code> (${edition.name})` : "<code>id.indonesian</code>",
+    });
 const apiHtml = rich(a("attr.api"), { alquran: link("https://alquran.cloud", "AlQuran.cloud") });
 const audioHtml = rich(a("attr.audio"), { everyayah: link("https://everyayah.com", "EveryAyah") });
 const contactHtml = rich(a("contact.p"), { contact: link(localePath(lang, "/kontak"), a("contact.link")) });

@@ -1,6 +1,7 @@
 ---
 import { DEFAULT_LANG, getDict, localePath, t, tp, type Lang } from "../lib/i18n";
 import { trTexts } from "../lib/translationFile";
+import { qeSource } from "../lib/qeSources";
 import { splitFirstWord } from "../lib/quran/readerText";
 import { PLAY_COUNTS, PLAY_GAPS } from "../lib/quran/readerPlayback";
 import { READER_MODES, READER_STORAGE_KEY } from "../lib/storage/reader";
@@ -26,7 +27,8 @@ const meaning = names[s.n - 1];
 const readerVerses = verses.map((verse) => ({ ...verse, parts: splitFirstWord(verse.ar) }));
 const texts = trTexts(lang, s.n);
 const edition = lang === DEFAULT_LANG ? "id.indonesian" : `${translations[lang].edition} (${translations[lang].name})`;
-const dict = getDict(lang, ["pages", "about", "reader"]);
+const dict = getDict(lang, ["pages", "about", "reader", "common"]);
+const qe = lang === DEFAULT_LANG ? undefined : qeSource(lang);
 const ayahCounts = readerIndex().map(({ ayahCount }) => ayahCount).join(",");
 const juzText =
   s.juz.length > 1
@@ -249,7 +251,7 @@ const jsonLd = [breadcrumb, learning];
             </li>
           ))}
         </ol>
-        <p class="mt-5 text-sm text-muted">{t(dict, "about.attr.translation", { code: edition })}</p>
+        <p class="mt-5 text-sm text-muted">{qe ? t(dict, "common.credit.qe", { title: qe.title, version: qe.version }) : t(dict, "about.attr.translation", { code: edition })}</p>
       </section>
     </div>
 

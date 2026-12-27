@@ -4,6 +4,7 @@ dist/
 public/data/v1/
 # Quran translations are not redistributed here (terms: docs/data-licenses.md); `npm run data:fetch -- --missing-only`
 data/raw/tr.*.json
+data/raw/qe.*.json
 data/raw/id.indonesian.json
 playwright-report/
 test-results/

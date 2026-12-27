@@ -5,12 +5,12 @@ UI texts for every language except Indonesian (reference) were written by an AI 
 | Lang | UI | Quran edition |
 |---|---|---|
 | en | draft | en.sahih (Saheeh International) |
-| ms | draft | ms.basmeih |
+| ms | draft | QuranEnc `malay_basumayyah` (the Basmeih translation, revised spelling and quotes; spot-check 20 ayat) |
 | tr | draft | tr.diyanet |
 | fr | draft | fr.hamidullah |
 | es | draft | es.cortes |
 | de | draft | de.bubenheim |
-| ru | draft | ru.kuliev |
+| ru | draft | QuranEnc `russian_rwwad` (Rowwad; a different translator than the former Kuliev, a Russian reader should read three surahs and confirm) |
 | bn | draft | bn.bengali |
 | hi | draft | hi.hindi |
 | ar | draft | ar.muyassar (Tafsir al-Muyassar, a simplified tafsir rather than a translation) |

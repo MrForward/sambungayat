@@ -60,6 +60,8 @@ Indonesian routes have no prefix. Other languages use `/<code>/`, for example `/
 
 [`fetch-quran.ts`](../scripts/fetch-quran.ts) downloads editions from AlQuran.cloud. The Arabic source is Tanzil Uthmani. [`build-data.ts`](../scripts/build-data.ts) generates the git-ignored `public/data/v1/` directory, which is copied into the build.
 
+**QuranEnc (IslamHouse) editions** (`provider: "quranenc"` in `data/translations.json`, currently ms and ru): [`fetch-quranenc.ts`](../scripts/fetch-quranenc.ts) (also run by `data:fetch`) writes the git-ignored `data/raw/qe.<key>.json` with the version the API served; builds emit `public/data/v1/q/<key>/<version>/` and every page carries the path and the credit line on `<html>` (`data-tr-base`, `data-tr-credit`). Release routine: `npm run data:check-versions`, then bump `data/QURANENC_EPOCH`, `npm run data:fetch-quranenc -- --refresh`, rebuild, review the text diff. The terms (no modification, credit with version, no full texts in the public repo) are in [`data-licenses.md`](data-licenses.md).
+
 | Output                            | Contents                                                                                                                                 |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.json`, `juz.json`          | Surah metadata (including stable slugs) and juz boundaries.                                                                              |

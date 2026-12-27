@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "../../lib/i18n/react";
 import { answerAyahRef } from "@sambungayat/quiz-engine/quiz/answerRef";
 import type { Question } from "@sambungayat/quiz-engine/quiz/types";
-import { translationOf } from "../../lib/quran/translation";
+import { translationCredit, translationOf } from "../../lib/quran/translation";
 
 /** Translation of the answer ayah in the page language; Indonesian comes with the question itself. */
 export default function AnswerTranslation({ q }: { q: Question }) {
@@ -22,11 +22,13 @@ function TranslatedAyah({ s, a }: { s: number; a: number }) {
       alive = false;
     };
   }, [lang, s, a]);
+  const credit = text ? translationCredit() : undefined;
   return (
     <span role="status">
       {text === undefined
         ? t("quiz.translation_loading")
         : (text ?? t("quiz.translation_unavailable"))}
+      {credit && <small className="mt-1 block text-xs text-muted">{credit}</small>}
     </span>
   );
 }

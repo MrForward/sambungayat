@@ -1,4 +1,4 @@
-import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 
 const BASE = "https://api.alquran.cloud/v1";
 const FILES: Record<string, string> = {
@@ -30,13 +30,13 @@ async function get(url: string): Promise<string> {
 // Extra translation editions per language (data/translations.json). `--translations-only` skips the base files.
 const translations = JSON.parse(await readFile("data/translations.json", "utf8")) as Record<
   string,
-  { edition: string }
+  { edition?: string; provider?: string }
 >;
 const files: Record<string, string> = process.argv.includes("--translations-only")
   ? {}
   : { ...FILES };
 for (const { edition } of Object.values(translations))
-  files[`tr.${edition}.json`] = `${BASE}/quran/${edition}`;
+  if (edition) files[`tr.${edition}.json`] = `${BASE}/quran/${edition}`; // legacy edition, still built into tr/<lang>/ (existing bytes must not change); QuranEnc entries are fetched below
 
 // `--missing-only` downloads just the files that are not on disk yet. Translations are not committed (their licence
 // terms are the translators', see docs/data-licenses.md), so a fresh clone and CI run this before `data:build`.
@@ -50,6 +50,9 @@ const exists = (f: string) =>
 await mkdir("data/raw", { recursive: true });
 for (const [name, url] of Object.entries(files)) {
   if (missingOnly && (await exists(`data/raw/${name}`))) continue;
-  await writeFile(`data/raw/${name}`, await get(url));
+  await writeFile(`data/raw/${name}.tmp`, await get(url));
+  await rename(`data/raw/${name}.tmp`, `data/raw/${name}`); // atomic, so --missing-only never trusts a partial file
   console.log(`saved data/raw/${name}`);
 }
+// QuranEnc entries (git-ignored data/raw/qe.<key>.json); reads the same CLI flags.
+await import("./fetch-quranenc");
