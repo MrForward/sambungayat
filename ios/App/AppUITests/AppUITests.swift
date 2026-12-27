@@ -31,7 +31,7 @@ final class AppUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(options.count, 2)
         options.element(boundBy: 0).tap()
 
-        let next = web.buttons["Lanjut"]
+        let next = web.buttons["Soal berikutnya"]
         XCTAssertTrue(next.waitForExistence(timeout: 10), "answer was not accepted")
         next.tap()
         let second = web.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Soal 2 dari'")).firstMatch
