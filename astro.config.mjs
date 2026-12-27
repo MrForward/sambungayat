@@ -95,7 +95,9 @@ export default defineConfig({
           },
           {
             urlPattern: ({ url }) =>
-              url.pathname.startsWith("/data/v1/surah/") || url.pathname.startsWith("/data/v1/tr/"),
+              url.pathname.startsWith("/data/v1/surah/") ||
+              url.pathname.startsWith("/data/v1/tr/") ||
+              url.pathname.startsWith("/data/v1/q/"),
             handler: "CacheFirst",
             options: { cacheName: "surah-data", expiration: { maxEntries: 120 } },
           },

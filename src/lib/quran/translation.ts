@@ -4,13 +4,22 @@ import { DEFAULT_LANG } from "../i18n/core";
 const pad = (n: number) => String(n).padStart(3, "0");
 const cache = new Map<string, Promise<string[]>>();
 
+/** Data directory for `lang`: QuranEnc languages carry theirs (with the version) on <html>, others use tr/. */
+const base = (lang: Lang) =>
+  (typeof document !== "undefined" && document.documentElement.dataset.trBase) || `/data/v1/tr/${lang}/`;
+
+/** Credit line to show under a translation of this page (QuranEnc languages only). */
+export const translationCredit = (): string | undefined =>
+  typeof document !== "undefined" ? document.documentElement.dataset.trCredit : undefined;
+
 /** Ayah texts of one surah in a non-default language (Indonesian ships inside the surah files). */
 export function loadTranslation(lang: Lang, surah: number): Promise<string[]> {
-  const key = `${lang}/${pad(surah)}`;
+  const url = `${base(lang)}${pad(surah)}.json`;
+  const key = url;
   let p = cache.get(key);
   if (!p) {
-    p = fetch(`/data/v1/tr/${key}.json`).then((r) => {
-      if (!r.ok) throw new Error(`translation ${key}: ${r.status}`);
+    p = fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`translation ${url}: ${r.status}`);
       return r.json() as Promise<string[]>;
     });
     cache.set(key, p);

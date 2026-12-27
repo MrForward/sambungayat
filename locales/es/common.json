@@ -30,5 +30,6 @@
   "backup.imported": "Progreso restaurado. Si no hay almacenamiento, exporta de nuevo antes de cerrar. Los ajustes no se incluyen en la copia.",
   "backup.error": "No se pudo leer o guardar la copia. Elige una copia JSON válida de Sambung Ayat.",
   "footer.suggest": "Sugerir una función",
-  "footer.support": "Apoyar"
+  "footer.support": "Apoyar",
+  "credit.qe": "{title} - versión {version}. Fuente: QuranEnc.com"
 }

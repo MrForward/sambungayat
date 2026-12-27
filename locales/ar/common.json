@@ -30,5 +30,6 @@
   "backup.imported": "تمت استعادة التقدم. صدّر مجددًا قبل الإغلاق إذا كان التخزين غير متاح. الإعدادات غير مشمولة في النسخة الاحتياطية.",
   "backup.error": "تعذرت قراءة النسخة أو حفظها. اختر نسخة JSON صالحة من Sambung Ayat.",
   "footer.suggest": "اقترح ميزة",
-  "footer.support": "ادعم"
+  "footer.support": "ادعم",
+  "credit.qe": "{title} - الإصدار {version}. المصدر: QuranEnc.com"
 }

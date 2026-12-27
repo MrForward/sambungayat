@@ -5,6 +5,7 @@ import Footer from "../components/ui/Footer.astro";
 import { SITE } from "../config/site";
 import { DEFAULT_LANG, LANGS, getDict, t, PREFIXED_LANGS, localePath, stripLang, type Lang } from "../lib/i18n";
 import { PREFIX } from "../lib/storage";
+import { qeBase, qeSource } from "../lib/qeSources";
 
 interface Props {
   title?: string;
@@ -38,6 +39,10 @@ const alternates = [DEFAULT_LANG as Lang, ...PREFIXED_LANGS].map((l) => ({
   href: new URL(localePath(l, basePath), SITE.url).href,
 }));
 const dict = getDict(lang, ["common"]);
+// QuranEnc languages: translation data path and credit line travel with the page (version is tied to this build).
+const qe = lang === DEFAULT_LANG ? undefined : qeSource(lang);
+const trBase = qe ? qeBase(qe) : undefined;
+const trCredit = qe ? t(dict, "common.credit.qe", { title: qe.title, version: qe.version }) : undefined;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
 // The UI face covers Latin and Cyrillic only; other scripts use the system font, so do not preload it there.
 const uiFont = !["ar", "ur", "bn", "hi"].includes(lang);
@@ -45,7 +50,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
-<html lang={lang} dir={LANGS[lang].dir}>
+<html lang={lang} dir={LANGS[lang].dir} data-tr-base={trBase} data-tr-credit={trCredit}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -243,7 +248,8 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             setTimeout(() => {
               navigator.serviceWorker.ready
                 .then(async () => {
-                  const flag = "sa:v1:offline:" + L;
+                  const tb = document.documentElement.dataset.trBase;
+                  const flag = "sa:v1:offline:" + L + (tb ? ":" + tb : "");
                   try {
                     if (localStorage.getItem(flag)) return;
                   } catch {
@@ -251,7 +257,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
                   }
                   const files = [];
                   for (let n = 77; n <= 114; n++)
-                    files.push("/data/v1/tr/" + L + "/" + String(n).padStart(3, "0") + ".json");
+                    files.push((tb || "/data/v1/tr/" + L + "/") + String(n).padStart(3, "0") + ".json");
                   await (await caches.open("surah-data")).addAll(files);
                   await (await caches.open("pages")).addAll(["/" + L, "/" + L + "/kuis", "/" + L + "/offline"]);
                   try {
