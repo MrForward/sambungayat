@@ -103,6 +103,26 @@ check(
   "hasBasmalah flags wrong",
 );
 
+// QuranEnc editions: emitted verbatim from the git-ignored raw file, credit data present.
+const trCfg = JSON.parse(await readFile("data/translations.json", "utf8")) as Record<string, { provider?: string; key?: string }>;
+const qeSources = JSON.parse(await readFile("data/raw/qe.sources.json", "utf8")) as Record<
+  string,
+  { key: string; version: string; title: string; source: string }
+>;
+for (const [lang, cfg] of Object.entries(trCfg)) {
+  if (cfg.provider !== "quranenc") continue;
+  const src = qeSources[lang];
+  check(!!src && src.key === cfg.key && !!src.version && !!src.title && src.source === "QuranEnc.com", `${lang}: bad qe-sources entry`);
+  if (!src) continue;
+  const raw = JSON.parse(await readFile(`data/raw/qe.${src.key}.json`, "utf8")) as { version: string; suras: string[][] };
+  check(raw.version === src.version, `${lang}: version differs from raw`);
+  for (let n = 1; n <= 114; n++) {
+    const out = JSON.parse(await readFile(`${DIR}/q/${src.key}/${src.version}/${String(n).padStart(3, "0")}.json`, "utf8")) as string[];
+    check(out.length === surahs[n - 1]!.ayahs.length, `${lang}: surah ${n} ayah count`);
+    check(JSON.stringify(out) === JSON.stringify(raw.suras[n - 1]), `${lang}: surah ${n} differs from raw`);
+  }
+}
+
 if (errors.length) {
   console.error(`data:verify FAILED (${errors.length}):\n` + errors.slice(0, 30).join("\n"));
   process.exit(1);

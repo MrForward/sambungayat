@@ -5,7 +5,9 @@
   },
   "ms": {
     "edition": "ms.basmeih",
-    "name": "Abdullah Muhammad Basmeih"
+    "name": "Abdullah Muhammad Basmeih",
+    "provider": "quranenc",
+    "key": "malay_basumayyah"
   },
   "tr": {
     "edition": "tr.diyanet",
@@ -25,7 +27,9 @@
   },
   "ru": {
     "edition": "ru.kuliev",
-    "name": "Elmir Kuliev"
+    "name": "Elmir Kuliev",
+    "provider": "quranenc",
+    "key": "russian_rwwad"
   },
   "bn": {
     "edition": "bn.bengali",
