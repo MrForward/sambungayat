@@ -2,7 +2,8 @@
 // Home: one real sample question per mode, built at build time from the data (never typed by hand).
 // Static HTML + a tiny vanilla script: Next cycles the modes, answering reveals right/wrong and the translation.
 import { readFileSync } from "node:fs";
-import { LANGS, t, type Lang } from "../../lib/i18n";
+import { LANGS, getDict, t, type Lang } from "../../lib/i18n";
+import { qeSource } from "../../lib/qeSources";
 import { createLoader } from "@sambungayat/quiz-engine/quran/loader";
 import { generateQuiz } from "@sambungayat/quiz-engine/quiz/engine";
 import { answerAyahRef } from "@sambungayat/quiz-engine/quiz/answerRef";
@@ -16,6 +17,10 @@ interface Props {
   dict: Record<string, string>;
 }
 const { lang, dict } = Astro.props;
+
+// QuranEnc terms: the credit appears wherever the translation is read, so the sample carries it too.
+const qe = lang === "id" ? undefined : qeSource(lang);
+const credit = qe ? t(getDict(lang, ["common"]), "common.credit.qe", { title: qe.title, version: qe.version }) : undefined;
 
 const loader = createLoader(async (p) => JSON.parse(readFileSync(`public/data/v1/${p}`, "utf8")));
 const scope = { kind: "juz" as const, juz: [30] };
@@ -110,7 +115,7 @@ const surahName = (s: number) => data.index[s - 1]?.nameLatin ?? "";
           </button>
         ))}
       </div>
-      <p class="mt-3 text-sm text-muted" data-tr hidden>{t(dict, "home.example.translation", { text: tr })}</p>
+      <p class="mt-3 text-sm text-muted" data-tr hidden>{t(dict, "home.example.translation", { text: tr })}{credit && <small class="mt-1 block text-xs">{credit}</small>}</p>
     </div>
   ))}
 </section>

@@ -22,6 +22,18 @@ test.describe("QuranEnc credit line", () => {
     });
   }
 
+  test("home sample shows the credit with its translation (ms)", async ({ page }) => {
+    await page.goto("/ms");
+    const src = sources.ms!;
+    await expect(page.locator("[data-sample] [data-tr]").first()).toContainText(`versi ${src.version}`, { useInnerText: false });
+  });
+
+  test("quiz answer feedback shows the credit (ms)", async ({ page }) => {
+    await page.goto("/ms/kuis?mode=sambung&scope=juz:30&n=5&d=mudah&seed=credit");
+    await page.locator("button.opt").first().click();
+    await expect(page.getByRole("status").filter({ hasText: "QuranEnc.com" })).toBeVisible();
+  });
+
   test("a language still on AlQuran.cloud keeps its edition line and has no QuranEnc data", async ({ page }) => {
     await page.goto("/en/surah/al-fatihah");
     await expect(page.locator("html")).not.toHaveAttribute("data-tr-base", /.+/);
