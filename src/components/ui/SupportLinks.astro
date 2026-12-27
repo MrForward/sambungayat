@@ -1,0 +1,14 @@
+---
+import { SITE } from "../../config/site";
+---
+
+{SITE.trakteerUrl && (
+  <a class="btn" href={SITE.trakteerUrl} rel="noopener">
+    Trakteer
+  </a>
+)}
+{SITE.donateUrl && (
+  <a class="btn btn-quiet" href={SITE.donateUrl} rel="noopener">
+    GitHub Sponsors
+  </a>
+)}

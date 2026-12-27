@@ -44,7 +44,7 @@ test.describe("online audio failure", () => {
     await play.click();
     await expect(question.getByText(/^Audio tidak bisa dimuat/)).toBeVisible();
     await skip.click();
-    await question.getByRole("button", { name: "Lanjut", exact: true }).click();
+    await question.getByRole("button", { name: "Soal berikutnya", exact: true }).click();
     await expect(page.getByText("Soal 2 dari 5")).toBeVisible();
     await expect(play).toBeEnabled();
     await expect(question.getByRole("group", { name: "Pilihan jawaban" })).toBeVisible();

@@ -80,25 +80,30 @@ function HistoryInner() {
             <p className="mt-1 text-sm text-muted">{t("quiz.history.sorted")}</p>
             <ul className="rows mt-4">
               {rows.map((r) => (
-                <li key={r.s} className="py-3">
-                  <div className="flex flex-wrap items-center justify-between gap-x-4">
-                    <span className="font-semibold">{name(r.s)}</span>
-                    <span className="flex items-center gap-4">
-                      <span className="num text-lg font-extrabold">{r.pct}%</span>
-                      <a className="lnk inline-flex min-h-11 items-center" href={practiceHref(r)}>
-                        {t("quiz.history.practice")}
-                      </a>
-                    </span>
+                <li key={r.s}>
+                  <div className="hit py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4">
+                      <span className="font-semibold">{name(r.s)}</span>
+                      <span className="flex items-center gap-4">
+                        <span className="num text-lg font-extrabold">{r.pct}%</span>
+                        <a
+                          className="lnk stretch inline-flex min-h-11 items-center"
+                          href={practiceHref(r)}
+                        >
+                          {t("quiz.history.practice")}
+                        </a>
+                      </span>
+                    </div>
+                    <div role="presentation" className="h-1 bg-line">
+                      <div className="h-full bg-accent" style={{ width: `${r.pct}%` }} />
+                    </div>
+                    <p className="num mt-2 text-sm text-muted">
+                      {t("quiz.history.correct_of", { correct: r.correct, total: r.attempts })}
+                      {r.attempts < 5 && <> {t("quiz.history.low_data", { n: r.attempts })}</>}
+                      {" \u00b7 "}
+                      {t("quiz.history.weak_mode", { mode: modeText(t, r.mode, "title") })}
+                    </p>
                   </div>
-                  <div role="presentation" className="h-1 bg-line">
-                    <div className="h-full bg-accent" style={{ width: `${r.pct}%` }} />
-                  </div>
-                  <p className="num mt-2 text-sm text-muted">
-                    {t("quiz.history.correct_of", { correct: r.correct, total: r.attempts })}
-                    {r.attempts < 5 && <> {t("quiz.history.low_data", { n: r.attempts })}</>}
-                    {" \u00b7 "}
-                    {t("quiz.history.weak_mode", { mode: modeText(t, r.mode, "title") })}
-                  </p>
                 </li>
               ))}
             </ul>

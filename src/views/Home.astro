@@ -5,6 +5,7 @@ import { readerIndex } from "../lib/staticPaths";
 import ContinueReading from "../components/ui/ContinueReading.astro";
 import HomeSample from "../components/ui/HomeSample.astro";
 import ShareBar from "../components/ui/ShareBar.astro";
+import SupportLinks from "../components/ui/SupportLinks.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { MODES, SITE } from "../config/site";
 
@@ -168,10 +169,12 @@ const faqMoreHtml = rich(h("faq.more"), {
           <h2 id="untuk" class="sub">{h("who.heading")}</h2>
           <ul class="rows mt-4">
             {audiences.map((x) => (
-              <li class="py-4">
-                <h3 class="font-extrabold">{x.t}</h3>
-                <p class="mt-1 text-muted">{x.d}</p>
-                <a class="lnk mt-1 inline-block" href={x.href}>{x.cta}</a>
+              <li>
+                <div class="hit py-4">
+                  <h3 class="font-extrabold">{x.t}</h3>
+                  <p class="mt-1 text-muted">{x.d}</p>
+                  <a class="lnk stretch mt-1 inline-block" href={x.href}>{x.cta}</a>
+                </div>
               </li>
             ))}
           </ul>
@@ -239,8 +242,7 @@ const faqMoreHtml = rich(h("faq.more"), {
             <p class="mt-1 text-muted">{sup("p")}</p>
             <p class="mt-1 text-muted">{sup("goal")}</p>
             <p class="mt-4 flex flex-wrap gap-3">
-              {SITE.trakteerUrl && <a class="btn" href={SITE.trakteerUrl} rel="noopener">Trakteer</a>}
-              {SITE.donateUrl && <a class="btn btn-quiet" href={SITE.donateUrl} rel="noopener">GitHub Sponsors</a>}
+              <SupportLinks />
             </p>
           </section>
         )

@@ -1,4 +1,5 @@
 ---
+import { blogDate as fmt } from "../lib/blogDate";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ShareBar from "../components/ui/ShareBar.astro";
 import { SITE } from "../config/site";
@@ -11,7 +12,6 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const url = `${SITE.url}/blog/${post.id}`;
-const fmt = (x: Date) => x.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
