@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@sambungayat/quiz-engine?label=%40sambungayat%2Fquiz-engine)](https://www.npmjs.com/package/@sambungayat/quiz-engine) [![Lisensi: MIT](https://img.shields.io/badge/lisensi-MIT-green.svg)](LICENSE) [![PR welcome](https://img.shields.io/badge/PR-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Kuis hafalan Al-Qur'an gratis tanpa login: Sambung Ayat, Ayat Sebelumnya, Lengkapi Ayat, Tebak Surah, Tebak Juz, dan Tebak Ayat dari Audio. Situs: <https://sambungayat.com>
+Kuis hafalan Al-Qur'an gratis tanpa login: Sambung Ayat, Ayat Sebelumnya, Lengkapi Ayat, Tebak Surah, Tebak Juz, dan Tebak Ayat dari Audio. Situs: <https://sambungayat.com> · Android: [Dapatkan di Google Play](https://play.google.com/store/apps/details?id=com.sambungayat.app)
 
 Bahasa Inggris: [README.md](README.md).
 
