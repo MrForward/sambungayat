@@ -12,25 +12,19 @@ for (const colorScheme of ["light", "dark"] as const) {
     async function check(screen: string) {
       await expect(page.locator("html.dark")).toHaveCount(colorScheme === "dark" ? 1 : 0);
       const { violations } = await new AxeBuilder({ page }).analyze();
-      // Only allow the two existing findings on their exact elements. The
+      // Only allow the existing region finding on the skip link. The
       // same rules still run everywhere else, including the shared header.
       const unexpected = [];
       for (const { id, nodes } of violations) {
         for (const { target } of nodes) {
           const [selector] = target;
-          if (target.length === 1 && typeof selector === "string") {
-            const known =
-              id === "label-content-name-mismatch"
-                ? "#lang-switch > summary"
-                : id === "region"
-                  ? 'a[href="#main"]'
-                  : null;
-            if (
-              known &&
-              (await page.locator(selector).evaluate((el, css) => el.matches(css), known))
-            ) {
-              continue;
-            }
+          if (
+            id === "region" &&
+            target.length === 1 &&
+            typeof selector === "string" &&
+            (await page.locator(selector).evaluate((el) => el.matches('a[href="#main"]')))
+          ) {
+            continue;
           }
           unexpected.push({ id, target });
         }
